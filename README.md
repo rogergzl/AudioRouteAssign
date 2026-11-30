@@ -4,11 +4,15 @@
 
 ![Windows](https://img.shields.io/badge/Windows-10%20%7C%2011-0078D6?logo=windows&logoColor=white)
 ![License](https://img.shields.io/badge/License-MIT-green)
-![Size](https://img.shields.io/badge/exe-4.0%20MB-blue)
-
-![主界面](src/01-overview.png)
+![Size](https://img.shields.io/badge/exe-5.3%20MB-blue)
 
 下载：[Releases](../../releases/latest)
+
+![进程绑定与分组](src/01-overview.png)
+
+![混音连线](src/02-mix.png)
+
+![运行日志](src/03-log.png)
 
 ## 项目能力
 
@@ -26,7 +30,7 @@
 - **应用图标**：从进程 exe 提取真实图标
 - **托盘常驻**：关闭窗口收进托盘，左键打开主窗口，右键打开窗口 / 应用配置 / 仅音量模式 / 退出
 - **严格单实例**：重复双击只唤出已有窗口，不新开进程
-- **开机自启**：界面开关控制，写入 `HKCU\Software\Microsoft\Windows\CurrentVersion\Run`
+- **开机自启**：界面开关控制
 - **权限模式**：默认为完整模式；托盘勾选「仅音量模式」后重启不再提权
 - **日志面板**：按总 / 信息 / 警告 / 错误分流
 - **配置落盘**：`%LOCALAPPDATA%\AudioRouteAssign\config.json`
@@ -40,13 +44,6 @@
 - 混音只支持共享模式，采样率不同时自动转换，极端情况下可能有轻微音质损失
 - 修改音频路由需要管理员权限
 
-## 工作原理
-
-1. 通过 WASAPI 枚举音频端点，读取 `IAudioSessionManager2` 会话，取 `IAudioSessionControl2::GetProcessId`，再用 `QueryFullProcessImageNameW` 获取 exe 路径
-2. 通过 `Windows.Media.Internal.AudioPolicyConfig` 把「进程 → 端点」写入系统音频策略
-3. WASAPI 端点 ID 与设备接口路径之间做格式转换
-4. 后台线程轮询会话变化并自动下发规则
-
 ## 免责声明
 
 本软件按「现状」（AS IS）提供，不附带任何明示或暗示的担保。它不是驱动程序，不安装内核驱动、不注入进程、不拦截音频流，只写入「进程 → 设备」的音频策略偏好；不联网、不上传数据、无遥测。
@@ -58,6 +55,3 @@
 ## 版权
 
 [MIT License](LICENSE) © 2026 lindagao
-
-
-
