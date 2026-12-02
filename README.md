@@ -8,11 +8,11 @@
 
 下载：[Releases](../../releases/latest)
 
-![进程绑定与分组](src/01-overview.png)
+![进程绑定与分组](assets/01-overview.png)
 
-![混音连线](src/02-mix.png)
+![混音连线](assets/02-mix.png)
 
-![运行日志](src/03-log.png)
+![运行日志](assets/03-log.png)
 
 ## 项目能力
 
@@ -55,3 +55,4 @@
 ## 版权
 
 [MIT License](LICENSE) © 2026 lindagao
+
